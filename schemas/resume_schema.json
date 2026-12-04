@@ -1,0 +1,263 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+
+    "title": "Resume Schema",
+
+    "description": "Resume AI Pipeline structured resume.",
+
+    "type": "object",
+
+    "required": [
+        "profile",
+        "summary",
+        "experience",
+        "education",
+        "skills",
+        "languages",
+        "certifications",
+        "projects"
+    ],
+
+    "properties": {
+
+        "profile": {
+
+            "type": "object",
+
+            "required": [
+                "full_name",
+                "email",
+                "phone",
+                "location",
+                "linkedin",
+                "github"
+            ],
+
+            "properties": {
+
+                "full_name": {
+                    "type": "string"
+                },
+
+                "email": {
+                    "type": "string"
+                },
+
+                "phone": {
+                    "type": "string"
+                },
+
+                "location": {
+                    "type": "string"
+                },
+
+                "linkedin": {
+                    "type": "string"
+                },
+
+                "github": {
+                    "type": "string"
+                }
+
+            },
+
+            "additionalProperties": false
+        },
+
+        "summary": {
+            "type": "string"
+        },
+
+        "experience": {
+
+            "type": "array",
+
+            "items": {
+
+                "type": "object",
+
+                "required": [
+                    "company",
+                    "position",
+                    "start_date",
+                    "end_date",
+                    "location",
+                    "responsibilities",
+                    "technologies"
+                ],
+
+                "properties": {
+
+                    "company": {
+                        "type": "string"
+                    },
+
+                    "position": {
+                        "type": "string"
+                    },
+
+                    "start_date": {
+                        "type": "string"
+                    },
+
+                    "end_date": {
+                        "type": "string"
+                    },
+
+                    "location": {
+                        "type": "string"
+                    },
+
+                    "responsibilities": {
+
+                        "type": "array",
+
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+
+                    "technologies": {
+
+                        "type": "array",
+
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+
+                },
+
+                "additionalProperties": false
+            }
+        },
+
+        "education": {
+
+            "type": "array",
+
+            "items": {
+
+                "type": "object",
+
+                "required": [
+                    "institution",
+                    "degree",
+                    "start_date",
+                    "end_date"
+                ],
+
+                "properties": {
+
+                    "institution": {
+                        "type": "string"
+                    },
+
+                    "degree": {
+                        "type": "string"
+                    },
+
+                    "start_date": {
+                        "type": "string"
+                    },
+
+                    "end_date": {
+                        "type": "string"
+                    }
+
+                },
+
+                "additionalProperties": false
+            }
+        },
+
+        "skills": {
+
+            "type": "array",
+
+            "items": {
+                "type": "string"
+            }
+        },
+
+        "languages": {
+
+            "type": "array",
+
+            "items": {
+
+                "type": "object",
+
+                "required": [
+                    "language",
+                    "level"
+                ],
+
+                "properties": {
+
+                    "language": {
+                        "type": "string"
+                    },
+
+                    "level": {
+                        "type": "string"
+                    }
+
+                },
+
+                "additionalProperties": false
+            }
+        },
+
+        "certifications": {
+
+            "type": "array",
+
+            "items": {
+                "type": "string"
+            }
+        },
+
+        "projects": {
+
+            "type": "array",
+
+            "items": {
+
+                "type": "object",
+
+                "required": [
+                    "name",
+                    "description",
+                    "technologies"
+                ],
+
+                "properties": {
+
+                    "name": {
+                        "type": "string"
+                    },
+
+                    "description": {
+                        "type": "string"
+                    },
+
+                    "technologies": {
+
+                        "type": "array",
+
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+
+                },
+
+                "additionalProperties": false
+            }
+        }
+
+    },
+
+    "additionalProperties": false
+}

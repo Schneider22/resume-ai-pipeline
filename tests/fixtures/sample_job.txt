@@ -1,0 +1,56 @@
+Senior Python Engineer
+
+Company: Acme Tech Solutions
+
+Location: Remote, Latin America
+
+Employment Type: Full-Time
+
+About the Role:
+We are looking for a Senior Python Engineer to design, build, and optimize high-throughput distributed backend services and data pipelines. The ideal candidate has deep expertise in Python, async architectures, REST APIs, and cloud services on AWS.
+
+Responsibilities:
+- Design and implement scalable backend microservices using Python and FastAPI.
+- Build reliable data processing pipelines and optimize database queries.
+- Implement CI/CD automated deployment pipelines and testing suites.
+- Collaborate with cross-functional teams of software architects and data scientists.
+- Participate in design reviews and mentor junior engineering team members.
+
+Required Skills:
+- Python
+- SQL
+- REST APIs
+- Microservices
+- Data Modeling
+
+Required Tools:
+- FastAPI
+- PostgreSQL
+- Docker
+- Git
+- AWS
+- Redis
+- Linux
+
+Preferred Skills:
+- Apache Kafka
+- Kubernetes
+- GraphQL
+
+Soft Skills:
+- Communication
+- Problem Solving
+- Teamwork
+- Critical Thinking
+
+Education:
+- Bachelor's degree in Computer Science, Software Engineering, or equivalent experience.
+
+Languages:
+- English B2 or higher
+
+Certifications:
+- AWS Certified Developer or Solutions Architect Associate (preferred)
+
+Industry:
+- Software & Cloud Infrastructure

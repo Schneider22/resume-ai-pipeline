@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from config import Settings
+from cleaner import clean_llm_response
 from modules.extractor import TextExtractor
 from modules.llm_client import LLMClient
 from modules.logger import LoggerManager
@@ -55,21 +56,10 @@ class JobParser:
         response: str
     ) -> str:
         """
-        Removes Markdown code fences from LLM responses.
+        Removes Markdown code fences from LLM responses by delegating
+        to the shared cleaner utility.
         """
-
-        response = response.strip()
-
-        if response.startswith("```json"):
-            response = response[7:]
-
-        elif response.startswith("```"):
-            response = response[3:]
-
-        if response.endswith("```"):
-            response = response[:-3]
-
-        return response.strip()
+        return clean_llm_response(response)
 
     # =====================================================
 

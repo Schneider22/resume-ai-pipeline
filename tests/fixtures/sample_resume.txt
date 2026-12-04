@@ -1,0 +1,33 @@
+Alex Mercer
+Email: alex.mercer@example.com | Phone: +1 555-0199 | Location: Bogotá, Colombia
+LinkedIn: linkedin.com/in/alexmercer | GitHub: github.com/alexmercer
+
+PROFESSIONAL SUMMARY
+Senior Software Engineer with 8+ years of experience building scalable distributed systems and backend architectures.
+
+WORK EXPERIENCE
+Acme Corp — Senior Backend Engineer
+2021-01 - Present | Remote
+- Led design of microservices architecture.
+- Built high-throughput data processing services using Python and FastAPI.
+- Optimized PostgreSQL queries and database caching with Redis.
+
+EDUCATION
+Universidad Nacional
+B.S. in Computer Science (2012 - 2016)
+
+TECHNICAL SKILLS
+- Languages & Frameworks: Python, FastAPI
+- Databases: PostgreSQL, Redis
+- DevOps & Cloud: Docker, AWS
+
+LANGUAGES
+- Spanish (Native)
+- English (C1)
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect
+
+PROJECTS
+Cloud API Gateway
+- High throughput routing gateway built with Python and Redis.

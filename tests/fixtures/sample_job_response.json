@@ -1,0 +1,70 @@
+{
+    "job_title": "Senior Python Engineer",
+    "company": "Acme Tech Solutions",
+    "location": "Remote, Latin America",
+    "employment_type": "Full-Time",
+    "experience_level": "Senior",
+    "industry": "Software & Cloud Infrastructure",
+    "summary": "We are looking for a Senior Python Engineer to design, build, and optimize high-throughput distributed backend services and data pipelines. The ideal candidate has deep expertise in Python, async architectures, REST APIs, and cloud services on AWS.",
+    "responsibilities": [
+        "Design and implement scalable backend microservices using Python and FastAPI.",
+        "Build reliable data processing pipelines and optimize database queries.",
+        "Implement CI/CD automated deployment pipelines and testing suites.",
+        "Collaborate with cross-functional teams of software architects and data scientists.",
+        "Participate in design reviews and mentor junior engineering team members."
+    ],
+    "required_skills": [
+        "Python",
+        "SQL",
+        "REST APIs",
+        "Microservices",
+        "Data Modeling"
+    ],
+    "preferred_skills": [
+        "Apache Kafka",
+        "Kubernetes",
+        "GraphQL"
+    ],
+    "required_tools": [
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Git",
+        "AWS",
+        "Redis",
+        "Linux"
+    ],
+    "soft_skills": [
+        "Communication",
+        "Problem Solving",
+        "Teamwork",
+        "Critical Thinking"
+    ],
+    "education": [
+        "Bachelor's degree in Computer Science, Software Engineering, or equivalent experience."
+    ],
+    "languages": [
+        "English B2 or higher"
+    ],
+    "certifications": [
+        "AWS Certified Developer or Solutions Architect Associate (preferred)"
+    ],
+    "keywords": [
+        "Senior Python Engineer",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "AWS",
+        "Redis",
+        "Linux",
+        "Microservices",
+        "REST APIs",
+        "Data Modeling",
+        "SQL",
+        "Apache Kafka",
+        "Kubernetes",
+        "GraphQL",
+        "CI/CD"
+    ]
+}

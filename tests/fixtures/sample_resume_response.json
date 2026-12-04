@@ -1,0 +1,66 @@
+{
+    "profile": {
+        "full_name": "Alex Mercer",
+        "email": "alex.mercer@example.com",
+        "phone": "+1 555-0199",
+        "location": "Bogotá, Colombia",
+        "linkedin": "linkedin.com/in/alexmercer",
+        "github": "github.com/alexmercer"
+    },
+    "summary": "Senior Software Engineer with 8+ years of experience building scalable distributed systems.",
+    "experience": [
+        {
+            "company": "Acme Corp",
+            "position": "Senior Backend Engineer",
+            "start_date": "2021-01",
+            "end_date": "Present",
+            "location": "Remote",
+            "responsibilities": [
+                "Led design of microservices architecture."
+            ],
+            "technologies": [
+                "Python",
+                "FastAPI",
+                "PostgreSQL"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Universidad Nacional",
+            "degree": "B.S. in Computer Science",
+            "start_date": "2012",
+            "end_date": "2016"
+        }
+    ],
+    "skills": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "PostgreSQL",
+        "AWS"
+    ],
+    "languages": [
+        {
+            "language": "Spanish",
+            "level": "Native"
+        },
+        {
+            "language": "English",
+            "level": "C1"
+        }
+    ],
+    "certifications": [
+        "AWS Certified Solutions Architect"
+    ],
+    "projects": [
+        {
+            "name": "Cloud API Gateway",
+            "description": "High throughput routing gateway.",
+            "technologies": [
+                "Python",
+                "Redis"
+            ]
+        }
+    ]
+}

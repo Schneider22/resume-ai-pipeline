@@ -16,12 +16,13 @@ env/
 # ---------- Environment Variables ----------
 .env
 
-# ---------- Logs ----------
-logs/
-*.log
-
-# ---------- Generated Output ----------
+# ---------- Private Professional Data ----------
+data/
 output/
+logs/
+
+# ---------- Logs ----------
+*.log
 
 # ---------- Python Testing ----------
 .pytest_cache/

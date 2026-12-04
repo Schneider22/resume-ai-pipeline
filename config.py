@@ -1,7 +1,7 @@
 """
 config.py
 
-Central configuration for Resume AI Pipeline.
+Central configuration for the Resume AI Pipeline.
 """
 
 from __future__ import annotations
@@ -11,10 +11,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# ==========================================================
-# Load environment variables
-# ==========================================================
-
 load_dotenv()
 
 
@@ -22,46 +18,32 @@ class Settings:
     """
     Central configuration class.
 
-    Every module in the application must obtain its
-    configuration from this class.
+    Every module in the application obtains its configuration from this class.
     """
 
     def __init__(self) -> None:
 
         # ==================================================
-        # Project Root
+        # Root Directories and Aliases
         # ==================================================
 
-        self.project_root = Path(__file__).resolve().parent
+        self.root_dir = Path(__file__).resolve().parent
+        self.project_root = self.root_dir  # Retrocompatible alias
+
+        self.input_dir = self.root_dir / "input"
+        self.output_dir = self.root_dir / "output"
+        self.logs_dir = self.root_dir / "logs"
+        self.schemas_dir = self.root_dir / "schemas"
+        self.prompts_dir = self.root_dir / "prompts"
+        self.data_dir = self.root_dir / "data"      # Retrocompatible alias
+        self.tests_dir = self.root_dir / "tests"    # Retrocompatible alias
 
         # ==================================================
-        # Directories
-        # ==================================================
-
-        self.input_dir = self.project_root / "input"
-
-        self.output_dir = self.project_root / "output"
-
-        self.logs_dir = self.project_root / "logs"
-
-        self.prompts_dir = self.project_root / "prompts"
-
-        self.schemas_dir = self.project_root / "schemas"
-
-        self.data_dir = self.project_root / "data"
-
-        self.tests_dir = self.project_root / "tests"
-
-        # ==================================================
-        # Files
+        # Job Parser Files
         # ==================================================
 
         self.job_input_file = (
             self.input_dir / "job_offer.txt"
-        )
-
-        self.job_output_file = (
-            self.output_dir / "job_description.json"
         )
 
         self.job_prompt_file = (
@@ -70,6 +52,26 @@ class Settings:
 
         self.job_schema_file = (
             self.schemas_dir / "job_schema.json"
+        )
+
+        self.job_output_file = (
+            self.output_dir / "job_description.json"
+        )
+
+        # ==================================================
+        # Resume Parser Files
+        # ==================================================
+
+        self.resume_prompt_file = (
+            self.prompts_dir / "resume_parser_prompt.txt"
+        )
+
+        self.resume_schema_file = (
+            self.schemas_dir / "resume_schema.json"
+        )
+
+        self.resume_output_file = (
+            self.output_dir / "resume.json"
         )
 
         # ==================================================
@@ -110,7 +112,7 @@ class Settings:
         )
 
         # ==================================================
-        # Amazon Bedrock
+        # Future Providers
         # ==================================================
 
         self.bedrock_model = os.getenv(
@@ -146,13 +148,7 @@ class Settings:
         ).upper()
 
         # ==================================================
-        # Create project directories
-        # ==================================================
-
-        self.create_directories()
-
-        # ==================================================
-        # Validate configuration
+        # Validation
         # ==================================================
 
         self._validate()
@@ -161,29 +157,17 @@ class Settings:
 
     def create_directories(self) -> None:
         """
-        Creates all required directories.
+        Creates all required working directories if they do not exist.
+        Must be called explicitly by execution flows, not on module import.
         """
-
         directories = [
-
             self.input_dir,
-
             self.output_dir,
-
             self.logs_dir,
-
-            self.prompts_dir,
-
-            self.schemas_dir,
-
             self.data_dir,
-
-            self.tests_dir,
-
         ]
 
         for directory in directories:
-
             directory.mkdir(
                 parents=True,
                 exist_ok=True
@@ -193,41 +177,33 @@ class Settings:
 
     def _validate(self) -> None:
         """
-        Validate configuration.
+        Validates LLM configuration and required API keys.
         """
-
-        providers = {
-
+        supported = {
             "GEMINI",
-
             "OPENAI",
-
-            "BEDROCK",
-
+            "BEDROCK"
         }
 
-        if self.provider not in providers:
-
+        if self.provider not in supported:
             raise ValueError(
-                f"Unsupported provider: {self.provider}"
+                f"Unsupported LLM provider: {self.provider}"
             )
 
         if (
             self.provider == "GEMINI"
             and not self.gemini_api_key
         ):
-
             raise ValueError(
-                "GEMINI_API_KEY is missing."
+                "GEMINI_API_KEY is not configured."
             )
 
         if (
             self.provider == "OPENAI"
             and not self.openai_api_key
         ):
-
             raise ValueError(
-                "OPENAI_API_KEY is missing."
+                "OPENAI_API_KEY is not configured."
             )
 
     # ==================================================
@@ -235,9 +211,8 @@ class Settings:
     @property
     def model(self) -> str:
         """
-        Returns the active model.
+        Returns the active model identifier based on current provider.
         """
-
         if self.provider == "GEMINI":
             return self.gemini_model
 
@@ -254,9 +229,8 @@ class Settings:
     # ==================================================
 
     def __repr__(self) -> str:
-
         return (
-            "Settings("
+            f"Settings("
             f"provider='{self.provider}', "
             f"model='{self.model}', "
             f"log_level='{self.log_level}')"
