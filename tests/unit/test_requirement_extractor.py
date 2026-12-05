@@ -60,12 +60,17 @@ class TestRequirementExtractor:
         cka_cert = next(r for r in requirements if "CKA" in r.raw_text)
         assert cka_cert.priority == RequirementPriority.MANDATORY
 
-    def test_extract_from_real_output_job_description(self):
-        output_file = Path("output/job_description.json")
-        assert output_file.is_file(), "El archivo output/job_description.json debe existir"
+    def test_extract_from_synthetic_job_json_file(
+        self,
+        tmp_path: Path,
+        sample_job_json_str: str,
+    ):
+        """Valida la extracción desde un archivo JSON sintético aislado en tmp_path sin tocar output/."""
+        synthetic_job_file = tmp_path / "job_description.json"
+        synthetic_job_file.write_text(sample_job_json_str, encoding="utf-8")
 
         extractor = RequirementExtractor()
-        requirements = extractor.extract(output_file)
+        requirements = extractor.extract(synthetic_job_file)
 
         assert len(requirements) >= 20
         # Validar que todos tienen requirement_id único y no vacío
